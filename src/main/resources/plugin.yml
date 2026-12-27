@@ -1,5 +1,5 @@
 name: SlimefunInfiniteBlocks
-version: ${project.version}
+version: ${version}
 main: net.touruya.infiniteblock.implementation.InfiniteBlocks
 api-version: 1.20
 depend:

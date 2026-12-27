@@ -40,4 +40,10 @@ build/
 dependency-reduced-pom.xml
 .idea/
 
-.workbuddy
+.workbuddy/
+# Added by mc-plugin-github-automation
+.gradle/
+!gradle/wrapper/gradle-wrapper.jar
+!lib/*.jar
+run/
+server/

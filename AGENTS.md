@@ -6,7 +6,7 @@
 
 Slimefun4 的 Minecraft 附属插件（PaperMC 1.20.1）。核心玩法：把任意方块（原版或 Slimefun 物品）"融合"成可无限使用/可计数的特殊物品。
 
-插件名：`SlimefunInfiniteBlocks`，版本 `1.0.1`（见 `src/main/resources/plugin.yml` 的 `${project.version}`）。
+插件名：`SlimefunInfiniteBlocks`，版本 `1.0.1`（构建期由 `gradle.properties` 注入到 `plugin.yml` 的 `${version}`）。
 作者：TouRuya、balugaq。Issue 跟踪：<https://github.com/balugaq/SlimefunInfiniteBlock/issues>
 
 ### 主要物品与功能
@@ -21,16 +21,16 @@ Slimefun4 的 Minecraft 附属插件（PaperMC 1.20.1）。核心玩法：把任
 ### 关键依赖与前置
 - 必须前置：`Slimefun`（plugin.yml `depend`）。
 - 软前置：`Networks`、`Networks-Changed`（`softdepend`，可选，缺失不崩）。
-- Java 16，Maven 构建，Lombok 注解处理器。
+- Java 21（`options.release = 21`），Gradle（Kotlin DSL）构建，Lombok 注解处理器（`1.18.48`）；`pom.xml` 已删除。
 - 关键三方库：`paper-api` 1.20.1、`Slimefun4` b39097e015（jitpack）、`bstats-bukkit` 3.0.2、`GuizhanLibPlugin` 1.7.6（中文本地化，provided）、`MorePersistentDataTypes` 2.4.0。
 
 ## 2. 构建与运行
 
 ```bash
-mvn clean package      # pom.xml defaultGoal 即 clean package
+./gradlew clean build  # 或本地 gradle clean build；版本号来自 gradle.properties
 ```
 
-- 产物经 `maven-shade-plugin`（3.6.0）打包，`minimizeJar=true`，`finalName` 形如 `SlimefunInfiniteBlock v1.0.1.jar`，位于 `target/`。
+- 产物经 shadowJar 打包（`minimize()`），文件名为 `build/libs/SlimefunInfiniteBlock-<version>.jar`（默认 `version=1.0.1`）。
 - 因 `minimizeJar`，不要把用不到的库类当成"有/无"来判断逻辑——按需即可。
 - 运行需把 jar 放进开了 Slimefun 的 Paper 1.20.1 服务端 `plugins/`。
 
@@ -140,7 +140,7 @@ player_name:
 - 全局单例统一走 `Constants.PLUGIN`（`InfiniteBlocks.getInstance()`）或各 Manager 的 `instance()` 静态方法；不要自己 `new`。
 - 大量使用 Lombok（`@Getter`、`@UtilityClass`、`@ParametersAreNonnullByDefault` 等），编译依赖注解处理器，IDE 需装 Lombok 插件。
 - 中文注释与中文玩家提示是项目惯例，新增提示保持中文。
-- 不要提交构建产物（`target/`）；本仓库 `.workbuddy` 等本地数据不进提交。
+- 不要提交构建产物（`build/`、`target/`）；本仓库 `.workbuddy` 等本地数据不进提交。
 - 改动涉及 PDC key、数据文件结构、Slimefun 注册顺序时，先确认向后兼容，再动手。
 
 ## 10. 常见改动落点速查
