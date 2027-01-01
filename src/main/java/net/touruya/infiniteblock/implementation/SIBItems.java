@@ -24,6 +24,12 @@ public class SIBItems {
     public static ItemFountainBalancer ITEM_FOUNTAIN_BALANCER;
     public static ENItemFountainBalancer ENITEM_FOUNTAIN_BALANCER;
 
+    // 配方引用的物品可能来自未安装的附属（如 Networks 的 NTW_* 物品），缺失时用屏障占位，避免启用阶段 NPE
+    private static ItemStack recipeItem(@NotNull String id) {
+        SlimefunItem item = SlimefunItem.getById(id);
+        return item == null ? new ItemStack(Material.BARRIER) : item.getItem();
+    }
+
     public static void setup(@NotNull InfiniteBlocks plugin) {
         //方块融合
         COMBINER = new Combiner(
@@ -31,9 +37,9 @@ public class SIBItems {
                 Icons.COMBINER,
                 RecipeType.ENHANCED_CRAFTING_TABLE,
                 new ItemStack[]{
-                        SlimefunItems.WITHER_PROOF_GLASS, SlimefunItem.getById("ANDROID_MEMORY_CORE").getItem(), SlimefunItems.WITHER_PROOF_GLASS,
-                        SlimefunItem.getById("COOLING_UNIT").getItem(), SlimefunItems.ELECTRIC_PRESS, SlimefunItem.getById("COOLING_UNIT").getItem(),
-                        SlimefunItems.WITHER_PROOF_GLASS, SlimefunItem.getById("ANDROID_MEMORY_CORE").getItem(),SlimefunItems.WITHER_PROOF_GLASS
+                        SlimefunItems.WITHER_PROOF_GLASS, recipeItem("ANDROID_MEMORY_CORE"), SlimefunItems.WITHER_PROOF_GLASS,
+                        recipeItem("COOLING_UNIT"), SlimefunItems.ELECTRIC_PRESS, recipeItem("COOLING_UNIT"),
+                        SlimefunItems.WITHER_PROOF_GLASS, recipeItem("ANDROID_MEMORY_CORE"), SlimefunItems.WITHER_PROOF_GLASS
                 }
         );
 
@@ -58,9 +64,9 @@ public class SIBItems {
                 Icons.STAR_OPERATOR,
                 RecipeType.ENHANCED_CRAFTING_TABLE,
                 new ItemStack[]{
-                        SlimefunItem.getById("WITHER_PROOF_GLASS").getItem(), SlimefunItem.getById("NTW_RADIOACTIVE_OPTIC_STAR").getItem(), SlimefunItem.getById("WITHER_PROOF_GLASS").getItem(),
-                        SlimefunItem.getById("NTW_ADVANCED_NANOBOTS").getItem(), Icons.COMBINER, SlimefunItem.getById("NTW_ADVANCED_NANOBOTS").getItem(),
-                        SlimefunItem.getById("WITHER_PROOF_GLASS").getItem(), SlimefunItem.getById("NTW_ADVANCED_NANOBOTS").getItem(), SlimefunItem.getById("WITHER_PROOF_GLASS").getItem()
+                        SlimefunItems.WITHER_PROOF_GLASS, recipeItem("NTW_RADIOACTIVE_OPTIC_STAR"), SlimefunItems.WITHER_PROOF_GLASS,
+                        recipeItem("NTW_ADVANCED_NANOBOTS"), Icons.COMBINER, recipeItem("NTW_ADVANCED_NANOBOTS"),
+                        SlimefunItems.WITHER_PROOF_GLASS, recipeItem("NTW_ADVANCED_NANOBOTS"), SlimefunItems.WITHER_PROOF_GLASS
                 }
         );
 //物品爆发
