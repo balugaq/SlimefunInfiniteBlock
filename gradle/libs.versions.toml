@@ -4,7 +4,7 @@
 [versions]
 paper-api = "1.20.1-R0.1-SNAPSHOT"
 slimefun4 = "2025.1"
-guizhan-lib-plugin = "1.7.6"
+guizhan-lib-plugin = "3.1.0"
 more-persistent-data-types = "2.4.0"
 bstats = "3.2.1"
 jetbrains-annotations = "26.1.0"
